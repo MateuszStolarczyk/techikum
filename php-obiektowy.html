@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHP OOP – Notatka</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #24292f;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 sans-serif;
+    line-height: 1.65;
+}
+
+.container {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 0 25px 60px;
+}
+
+h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #656d76;
+    margin-bottom: 35px;
+}
+
+h2 {
+    font-size: 21px;
+    margin-top: 42px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #d8dee4;
+}
+
+h3 {
+    font-size: 16px;
+    margin-top: 25px;
+}
+
+p, li {
+    font-size: 15px;
+}
+
+ul {
+    padding-left: 22px;
+}
+
+strong {
+    color: #111;
+}
+
+code {
+    background: #f0f2f5;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #cf3979;
+}
+
+pre {
+    background: #f6f8fa;
+    border: 1px solid #d8dee4;
+    border-radius: 8px;
+    padding: 18px;
+    overflow-x: auto;
+    margin: 12px 0 22px;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+    color: #24292f;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #656d76;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+button {
+    background: #fff;
+    border: 1px solid #d0d7de;
+    border-radius: 5px;
+    padding: 4px 10px;
+    color: #24292f;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+button:hover {
+    background: #f0f2f5;
+}
+
+.kw { color: #cf222e; }
+.fn { color: #8250df; }
+.str { color: #0a7d45; }
+.var { color: #953800; }
+.comment { color: #6e7781; }
+.type { color: #0550ae; }
+.num { color: #0550ae; }
+
+.toc {
+    background: #f6f8fa;
+    border: 1px solid #d8dee4;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 25px 0;
+}
+
+.toc a {
+    display: inline-block;
+    color: #0969da;
+    text-decoration: none;
+    margin: 3px 12px 3px 0;
+    font-size: 14px;
+}
+
+.toc a:hover {
+    text-decoration: underline;
+}
+
+.note {
+    border-left: 3px solid #0969da;
+    padding: 8px 14px;
+    background: #f6f8fa;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+td, th {
+    border: 1px solid #d8dee4;
+    padding: 9px;
+    text-align: left;
+}
+
+th {
+    background: #f6f8fa;
+}
+
+footer {
+    border-top: 1px solid #d8dee4;
+    margin-top: 50px;
+    padding-top: 20px;
+    color: #656d76;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    .container {
+        margin-top: 25px;
+        padding: 0 16px 40px;
+    }
+
+    h1 { font-size: 27px; }
+    pre { padding: 13px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>PHP – Programowanie obiektowe</h1>
+<p class="subtitle">OOP · Skrócona notatka</p>
+
+<div class="toc">
+<strong>Spis treści</strong><br>
+<a href="#podstawy">1. Podstawy</a>
+<a href="#properties">2. Właściwości</a>
+<a href="#methods">3. Metody i $this</a>
+<a href="#access">4. Modyfikatory</a>
+<a href="#getset">5. Gettery i settery</a>
+<a href="#constructor">6. Konstruktor</a>
+<a href="#static">7. Stałe i static</a>
+<a href="#inheritance">8. Dziedziczenie</a>
+<a href="#abstract">9. Abstrakcja</a>
+<a href="#interface">10. Interfejsy</a>
+<a href="#final">11. Final</a>
+</div>
+
+<!-- 1 -->
+
+<h2 id="podstawy">1. Klasa i obiekt</h2>
+
+<ul>
+<li><strong>Klasa</strong> – szablon do tworzenia obiektów.</li>
+<li><strong>Obiekt</strong> – konkretna instancja klasy.</li>
+<li><strong>OOP</strong> – programowanie oparte na obiektach, ich właściwościach i metodach.</li>
+</ul>
+
+<pre><code><span class="kw">class</span> <span class="type">User</span> {
+}
+
+<span class="var">$user</span> = <span class="kw">new</span> <span class="type">User</span>();</code></pre>
+
+<!-- 2 -->
+
+<h2 id="properties">2. Właściwości (properties)</h2>
+
+<p>Zmienne znajdujące się w klasie, opisujące obiekt.</p>
+
+<pre><code><span class="kw">class</span> <span class="type">User</span> {
+    <span class="kw">public</span> <span class="type">string</span> <span class="var">$name</span> = <span class="str">"Adam"</span>;
+    <span class="kw">private</span> <span class="type">int</span> <span class="var">$age</span> = <span class="num">20</span>;
+}
+
+<span class="var">$user</span> = <span class="kw">new</span> <span class="type">User</span>();
+<span class="var">$user</span>->name = <span class="str">"Jan"</span>; <span class="comment">// zmiana wartości</span>
+<span class="fn">echo</span> <span class="var">$user</span>->name;  <span class="comment">// odczyt</span></code></pre>
+
+<p><strong>Typowanie:</strong> <code>string</code>, <code>int</code>, <code>float</code>, <code>bool</code>, <code>array</code>, <code>?string</code> (string lub null).</p>
+
+<!-- 3 -->
+
+<h2 id="methods">3. Metody i $this</h2>
+
+<p><strong>Metody</strong> to funkcje wewnątrz klasy. <code>$this</code> wskazuje na aktualny obiekt.</p>
+
+<pre><code><span class="kw">class</span> <span class="type">User</span> {
+    <span class="kw">private string</span> <span class="var">$name</span> = <span class="str">"Adam"</span>;
+
+    <span class="kw">public function</span> <span class="fn">showName</span>(): <span class="type">void</span> {
+        <span class="fn">echo</span> <span class="var">$this</span>->name;
+    }
+}
+
+<span class="var">$user</span> = <span class="kw">new</span> <span class="type">User</span>();
+<span class="var">$user</span>-><span class="fn">showName</span>();</code></pre>
+
+<p>Metody mogą przyjmować argumenty i zwracać wartości przez <code>return</code>. Typ zwracany określamy np. przez <code>: string</code>, <code>: int</code> lub <code>: void</code>.</p>
+
+<!-- 4 -->
+
+<h2 id="access">4. Modyfikatory dostępu</h2>
+
+<table>
+<tr><th>Modyfikator</th><th>Dostęp</th></tr>
+<tr><td><code>public</code></td><td>Wszędzie</td></tr>
+<tr><td><code>private</code></td><td>Tylko wewnątrz danej klasy</td></tr>
+<tr><td><code>protected</code></td><td>W klasie i klasach potomnych</td></tr>
+</table>
+
+<div class="note">Dobra praktyka: używaj <code>private</code> domyślnie, a publiczny dostęp udostępniaj tylko wtedy, gdy jest potrzebny.</div>
+
+<!-- 5 -->
+
+<h2 id="getset">5. Gettery i settery</h2>
+
+<ul>
+<li><strong>Getter</strong> – odczytuje właściwość.</li>
+<li><strong>Setter</strong> – zmienia właściwość.</li>
+</ul>
+
+<pre><code><span class="kw">class</span> <span class="type">User</span> {
+    <span class="kw">private string</span> <span class="var">$name</span> = <span class="str">""</span>;
+
+    <span class="kw">public function</span> <span class="fn">getName</span>(): <span class="type">string</span> {
+        <span class="kw">return</span> <span class="var">$this</span>->name;
+    }
+
+    <span class="kw">public function</span> <span class="fn">setName</span>(<span class="type">string</span> <span class="var">$name</span>): <span class="type">void</span> {
+        <span class="var">$this</span>->name = <span class="var">$name</span>;
+    }
+}</code></pre>
+
+<p>Gettery i settery nie zawsze są potrzebne. Często lepiej udostępniać metody opisujące konkretne działanie obiektu.</p>
+
+<!-- 6 -->
+
+<h2 id="constructor">6. Konstruktor i destruktor</h2>
+
+<ul>
+<li><code>__construct()</code> – uruchamia się automatycznie przy tworzeniu obiektu.</li>
+<li><code>__destruct()</code> – uruchamia się podczas niszczenia obiektu.</li>
+</ul>
+
+<pre><code><span class="kw">class</span> <span class="type">User</span> {
+    <span class="kw">private string</span> <span class="var">$name</span>;
+
+    <span class="kw">public function</span> <span class="fn">__construct</span>(<span class="type">string</span> <span class="var">$name</span>) {
+        <span class="var">$this</span>->name = <span class="var">$name</span>;
+    }
+
+    <span class="kw">public function</span> <span class="fn">__destruct</span>() {
+        <span class="fn">echo</span> <span class="str">"Koniec obiektu"</span>;
+    }
+}
+
+<span class="var">$user</span> = <span class="kw">new</span> <span class="type">User</span>(<span class="str">"Adam"</span>);</code></pre>
+
+<!-- 7 -->
+
+<h2 id="static">7. Stałe i elementy statyczne</h2>
+
+<h3>const – stała klasy</h3>
+<p>Wartość niezmienna, dostępna przez nazwę klasy i operator <code>::</code>.</p>
+
+<pre><code><span class="kw">class</span> <span class="type">User</span> {
+    <span class="kw">public const</span> ROLE = <span class="str">"admin"</span>;
+}
+
+<span class="fn">echo</span> <span class="type">User</span>::ROLE;</code></pre>
+
+<h3>static – element statyczny</h3>
+<p>Należy do klasy, a nie do konkretnego obiektu. Nie wymaga tworzenia obiektu.</p>
+
+<pre><code><span class="kw">class</span> <span class="type">Counter</span> {
+    <span class="kw">public static int</span> <span class="var">$count</span> = <span class="num">0</span>;
+
+    <span class="kw">public static function</span> <span class="fn">add</span>(): <span class="type">void</span> {
+        self::<span class="var">$count</span>++;
+    }
+}
+
+<span class="type">Counter</span>::<span class="fn">add</span>();
+<span class="fn">echo</span> <span class="type">Counter</span>::<span class="var">$count</span>;</code></pre>
+
+<div class="note">
+<code>self::</code> – odwołanie do aktualnej klasy.<br>
+<code>$this</code> – odwołanie do aktualnego obiektu.<br>
+W metodzie statycznej nie można używać <code>$this</code>.
+</div>
+
+<!-- 8 -->
+
+<h2 id="inheritance">8. Dziedziczenie (extends)</h2>
+
+<p>Klasa potomna dziedziczy publiczne i chronione elementy klasy rodzica. W PHP można dziedziczyć tylko po jednej klasie.</p>
+
+<pre><code><span class="kw">class</span> <span class="type">User</span> {
+    <span class="kw">protected string</span> <span class="var">$name</span> = <span class="str">"Adam"</span>;
+}
+
+<span class="kw">class</span> <span class="type">Admin</span> <span class="kw">extends</span> <span class="type">User</span> {
+    <span class="kw">public function</span> <span class="fn">show</span>(): <span class="type">void</span> {
+        <span class="fn">echo</span> <span class="var">$this</span>->name;
+    }
+}</code></pre>
+
+<h3>Nadpisywanie i parent::</h3>
+<p>Klasa potomna może nadpisać metodę rodzica. <code>parent::</code> pozwala wywołać oryginalną metodę rodzica.</p>
+
+<pre><code><span class="kw">class</span> <span class="type">Admin</span> <span class="kw">extends</span> <span class="type">User</span> {
+    <span class="kw">public function</span> <span class="fn">__construct</span>() {
+        <span class="kw">parent</span>::<span class="fn">__construct</span>();
+    }
+}</code></pre>
+
+<div class="note">Jeśli dziecko nie ma własnego konstruktora, może korzystać z konstruktora rodzica.</div>
+
+<!-- 9 -->
+
+<h2 id="abstract">9. Klasy abstrakcyjne</h2>
+
+<p>Klasa abstrakcyjna jest szablonem dla klas potomnych. Nie można utworzyć jej obiektu. Może zawierać zwykłe metody oraz metody abstrakcyjne, które dzieci muszą zaimplementować.</p>
+
+<pre><code><span class="kw">abstract class</span> <span class="type">Animal</span> {
+    <span class="kw">abstract public function</span> <span class="fn">sound</span>(): <span class="type">string</span>;
+}
+
+<span class="kw">class</span> <span class="type">Dog</span> <span class="kw">extends</span> <span class="type">Animal</span> {
+    <span class="kw">public function</span> <span class="fn">sound</span>(): <span class="type">string</span> {
+        <span class="kw">return</span> <span class="str">"Hau!"</span>;
+    }
+}</code></pre>
+
+<!-- 10 -->
+
+<h2 id="interface">10. Interfejsy (interface)</h2>
+
+<p>Interfejs to kontrakt określający, jakie metody musi posiadać implementująca go klasa. Klasa może implementować wiele interfejsów.</p>
+
+<pre><code><span class="kw">interface</span> <span class="type">Logger</span> {
+    <span class="kw">public function</span> <span class="fn">log</span>(<span class="type">string</span> <span class="var">$text</span>): <span class="type">void</span>;
+}
+
+<span class="kw">class</span> <span class="type">FileLogger</span> <span class="kw">implements</span> <span class="type">Logger</span> {
+    <span class="kw">public function</span> <span class="fn">log</span>(<span class="type">string</span> <span class="var">$text</span>): <span class="type">void</span> {
+        <span class="fn">echo</span> <span class="var">$text</span>;
+    }
+}</code></pre>
+
+<p><strong>Różnica:</strong> klasa abstrakcyjna może zawierać gotowy kod i właściwości, a interfejs określa wymagane metody i stałe.</p>
+
+<!-- 11 -->
+
+<h2 id="final">11. Final</h2>
+
+<p><code>final</code> blokuje dziedziczenie klasy lub nadpisywanie konkretnej metody.</p>
+
+<pre><code><span class="kw">final class</span> <span class="type">Vehicle</span> {
+}
+
+<span class="kw">class</span> <span class="type">User</span> {
+    <span class="kw">final public function</span> <span class="fn">login</span>(): <span class="type">void</span> {
+        <span class="fn">echo</span> <span class="str">"Login"</span>;
+    }
+}</code></pre>
+
+<!-- PODSUMOWANIE -->
+
+<h2>Podsumowanie – najważniejsze słowa</h2>
+
+<table>
+<tr><th>Element</th><th>Zastosowanie</th></tr>
+<tr><td><code>class</code></td><td>Tworzy klasę</td></tr>
+<tr><td><code>new</code></td><td>Tworzy obiekt</td></tr>
+<tr><td><code>public</code></td><td>Dostęp wszędzie</td></tr>
+<tr><td><code>private</code></td><td>Dostęp tylko w klasie</td></tr>
+<tr><td><code>protected</code></td><td>Dostęp w klasie i potomnych</td></tr>
+<tr><td><code>$this</code></td><td>Aktualny obiekt</td></tr>
+<tr><td><code>__construct</code></td><td>Konstruktor</td></tr>
+<tr><td><code>const</code></td><td>Stała</td></tr>
+<tr><td><code>static</code></td><td>Element klasy</td></tr>
+<tr><td><code>self::</code></td><td>Aktualna klasa</td></tr>
+<tr><td><code>extends</code></td><td>Dziedziczenie</td></tr>
+<tr><td><code>parent::</code></td><td>Rodzic</td></tr>
+<tr><td><code>abstract</code></td><td>Klasa/metoda abstrakcyjna</td></tr>
+<tr><td><code>interface</code></td><td>Interfejs</td></tr>
+<tr><td><code>implements</code></td><td>Implementacja interfejsu</td></tr>
+<tr><td><code>final</code></td><td>Blokuje dziedziczenie/nadpisanie</td></tr>
+<tr><td><code>-></code></td><td>Dostęp do elementów obiektu</td></tr>
+<tr><td><code>::</code></td><td>Dostęp do elementów klasy</td></tr>
+</table>
+
+<footer>
+    PHP OOP – skrócona notatka do nauki
+</footer>
+
+</div>
+
+<script>
+document.querySelectorAll("pre").forEach(pre => {
+    const header = document.createElement("div");
+    header.className = "code-header";
+
+    const label = document.createElement("span");
+    label.textContent = "PHP";
+
+    const button = document.createElement("button");
+    button.textContent = "Kopiuj";
+
+    button.addEventListener("click", async () => {
+        const code = pre.querySelector("code").innerText;
+
+        try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = "Skopiowano!";
+            setTimeout(() => {
+                button.textContent = "Kopiuj";
+            }, 1500);
+        } catch {
+            button.textContent = "Błąd kopiowania";
+        }
+    });
+
+    header.append(label, button);
+    pre.prepend(header);
+});
+</script>
+
+</body>
+</html>
